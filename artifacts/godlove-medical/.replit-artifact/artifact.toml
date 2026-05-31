@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "Godlove Medical"
+version = "1.0.0"
+id = "artifacts/godlove-medical"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 23664
+
+[services.development]
+run = "pnpm --filter @workspace/godlove-medical run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/godlove-medical", "run", "build" ]
+publicDir = "artifacts/godlove-medical/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "23664"
+BASE_PATH = "/"
