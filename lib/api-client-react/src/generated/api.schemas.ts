@@ -349,6 +349,90 @@ export interface PrescriptionUpdate {
   status?: PrescriptionUpdateStatus;
 }
 
+export type NotificationAlertType = typeof NotificationAlertType[keyof typeof NotificationAlertType];
+
+
+export const NotificationAlertType = {
+  upcoming_appointment: 'upcoming_appointment',
+  overdue_vitals: 'overdue_vitals',
+  appointment_today: 'appointment_today',
+} as const;
+
+export type NotificationAlertSeverity = typeof NotificationAlertSeverity[keyof typeof NotificationAlertSeverity];
+
+
+export const NotificationAlertSeverity = {
+  info: 'info',
+  warning: 'warning',
+  urgent: 'urgent',
+} as const;
+
+export interface NotificationAlert {
+  id: string;
+  type: NotificationAlertType;
+  title: string;
+  message: string;
+  severity: NotificationAlertSeverity;
+  /** @nullable */
+  patientId?: number | null;
+  /** @nullable */
+  appointmentId?: number | null;
+  /** @nullable */
+  scheduledAt?: string | null;
+}
+
+export interface NotificationSummary {
+  totalCount: number;
+  alerts: NotificationAlert[];
+}
+
+export interface ClinicSettings {
+  clinicName: string;
+  /** @nullable */
+  address?: string | null;
+  /** @nullable */
+  phone?: string | null;
+  /** @nullable */
+  email?: string | null;
+  /** @nullable */
+  website?: string | null;
+  /** @nullable */
+  openingHours?: string | null;
+  /** @nullable */
+  currency?: string | null;
+  /** @nullable */
+  timezone?: string | null;
+  /**
+     * Default appointment duration in minutes
+     * @nullable
+     */
+  appointmentDuration?: number | null;
+  /**
+     * Days without vitals before flagging as overdue
+     * @nullable
+     */
+  overdueVitalsDays?: number | null;
+  /**
+     * Days ahead to look for upcoming appointments
+     * @nullable
+     */
+  upcomingWindowDays?: number | null;
+}
+
+export interface ClinicSettingsUpdate {
+  clinicName?: string;
+  address?: string;
+  phone?: string;
+  email?: string;
+  website?: string;
+  openingHours?: string;
+  currency?: string;
+  timezone?: string;
+  appointmentDuration?: number;
+  overdueVitalsDays?: number;
+  upcomingWindowDays?: number;
+}
+
 export interface DashboardStats {
   totalPatients: number;
   totalDoctors: number;

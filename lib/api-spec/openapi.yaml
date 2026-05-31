@@ -453,6 +453,51 @@ paths:
           description: Not found
 
   # ── Dashboard ─────────────────────────────────────────────────────────────
+  # ── Notifications ────────────────────────────────────────────────────────
+  /notifications:
+    get:
+      operationId: getNotifications
+      tags: [dashboard]
+      summary: Get notification alerts (upcoming appointments, overdue vitals)
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/NotificationSummary"
+
+  # ── Settings ──────────────────────────────────────────────────────────────
+  /settings:
+    get:
+      operationId: getSettings
+      tags: [dashboard]
+      summary: Get clinic settings
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ClinicSettings"
+    patch:
+      operationId: updateSettings
+      tags: [dashboard]
+      summary: Update clinic settings
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ClinicSettingsUpdate"
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ClinicSettings"
+
   /dashboard/stats:
     get:
       operationId: getDashboardStats
@@ -847,6 +892,98 @@ components:
         status:
           type: string
           enum: [active, completed, discontinued]
+
+    # ── Notifications ────────────────────────────────────────────────────────
+    NotificationAlert:
+      type: object
+      required: [id, type, title, message, severity]
+      properties:
+        id:
+          type: string
+        type:
+          type: string
+          enum: [upcoming_appointment, overdue_vitals, appointment_today]
+        title:
+          type: string
+        message:
+          type: string
+        severity:
+          type: string
+          enum: [info, warning, urgent]
+        patientId:
+          type: ["integer", "null"]
+        appointmentId:
+          type: ["integer", "null"]
+        scheduledAt:
+          type: ["string", "null"]
+
+    NotificationSummary:
+      type: object
+      required: [totalCount, alerts]
+      properties:
+        totalCount:
+          type: integer
+        alerts:
+          type: array
+          items:
+            $ref: "#/components/schemas/NotificationAlert"
+
+    # ── Settings ──────────────────────────────────────────────────────────────
+    ClinicSettings:
+      type: object
+      required: [clinicName]
+      properties:
+        clinicName:
+          type: string
+        address:
+          type: ["string", "null"]
+        phone:
+          type: ["string", "null"]
+        email:
+          type: ["string", "null"]
+        website:
+          type: ["string", "null"]
+        openingHours:
+          type: ["string", "null"]
+        currency:
+          type: ["string", "null"]
+        timezone:
+          type: ["string", "null"]
+        appointmentDuration:
+          type: ["integer", "null"]
+          description: Default appointment duration in minutes
+        overdueVitalsDays:
+          type: ["integer", "null"]
+          description: Days without vitals before flagging as overdue
+        upcomingWindowDays:
+          type: ["integer", "null"]
+          description: Days ahead to look for upcoming appointments
+
+    ClinicSettingsUpdate:
+      type: object
+      properties:
+        clinicName:
+          type: string
+        address:
+          type: string
+        phone:
+          type: string
+        email:
+          type: string
+        website:
+          type: string
+        openingHours:
+          type: string
+        currency:
+          type: string
+        timezone:
+          type: string
+        appointmentDuration:
+          type: integer
+        overdueVitalsDays:
+          type: integer
+        upcomingWindowDays:
+          type: integer
 
     # ── Dashboard ─────────────────────────────────────────────────────────────
     DashboardStats:

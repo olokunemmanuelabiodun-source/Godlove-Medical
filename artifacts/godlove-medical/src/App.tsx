@@ -11,6 +11,7 @@ import DoctorsList from "@/pages/doctors/index";
 import DoctorDetail from "@/pages/doctors/[id]";
 import AppointmentsList from "@/pages/appointments/index";
 import PrescriptionsList from "@/pages/prescriptions/index";
+import SettingsPage from "@/pages/settings";
 import NotFound from "@/pages/not-found";
 
 const queryClient = new QueryClient({
@@ -33,6 +34,7 @@ function Router() {
         <Route path="/doctors/:id" component={DoctorDetail} />
         <Route path="/appointments" component={AppointmentsList} />
         <Route path="/prescriptions" component={PrescriptionsList} />
+        <Route path="/settings" component={SettingsPage} />
         <Route component={NotFound} />
       </Switch>
     </AppLayout>

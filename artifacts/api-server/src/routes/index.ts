@@ -6,6 +6,8 @@ import appointmentsRouter from "./appointments";
 import vitalsRouter from "./vitals";
 import prescriptionsRouter from "./prescriptions";
 import dashboardRouter from "./dashboard";
+import notificationsRouter from "./notifications";
+import settingsRouter from "./settings";
 
 const router: IRouter = Router();
 
@@ -16,5 +18,7 @@ router.use(appointmentsRouter);
 router.use(vitalsRouter);
 router.use(prescriptionsRouter);
 router.use(dashboardRouter);
+router.use(notificationsRouter);
+router.use(settingsRouter);
 
 export default router;

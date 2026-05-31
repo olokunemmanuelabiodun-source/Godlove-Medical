@@ -462,6 +462,74 @@ export const UpdatePrescriptionResponse = zod.object({
 
 
 /**
+ * @summary Get notification alerts (upcoming appointments, overdue vitals)
+ */
+export const GetNotificationsResponse = zod.object({
+  "totalCount": zod.number(),
+  "alerts": zod.array(zod.object({
+  "id": zod.string(),
+  "type": zod.enum(['upcoming_appointment', 'overdue_vitals', 'appointment_today']),
+  "title": zod.string(),
+  "message": zod.string(),
+  "severity": zod.enum(['info', 'warning', 'urgent']),
+  "patientId": zod.number().nullish(),
+  "appointmentId": zod.number().nullish(),
+  "scheduledAt": zod.string().nullish()
+}))
+})
+
+
+/**
+ * @summary Get clinic settings
+ */
+export const GetSettingsResponse = zod.object({
+  "clinicName": zod.string(),
+  "address": zod.string().nullish(),
+  "phone": zod.string().nullish(),
+  "email": zod.string().nullish(),
+  "website": zod.string().nullish(),
+  "openingHours": zod.string().nullish(),
+  "currency": zod.string().nullish(),
+  "timezone": zod.string().nullish(),
+  "appointmentDuration": zod.number().nullish().describe('Default appointment duration in minutes'),
+  "overdueVitalsDays": zod.number().nullish().describe('Days without vitals before flagging as overdue'),
+  "upcomingWindowDays": zod.number().nullish().describe('Days ahead to look for upcoming appointments')
+})
+
+
+/**
+ * @summary Update clinic settings
+ */
+export const UpdateSettingsBody = zod.object({
+  "clinicName": zod.string().optional(),
+  "address": zod.string().optional(),
+  "phone": zod.string().optional(),
+  "email": zod.string().optional(),
+  "website": zod.string().optional(),
+  "openingHours": zod.string().optional(),
+  "currency": zod.string().optional(),
+  "timezone": zod.string().optional(),
+  "appointmentDuration": zod.number().optional(),
+  "overdueVitalsDays": zod.number().optional(),
+  "upcomingWindowDays": zod.number().optional()
+})
+
+export const UpdateSettingsResponse = zod.object({
+  "clinicName": zod.string(),
+  "address": zod.string().nullish(),
+  "phone": zod.string().nullish(),
+  "email": zod.string().nullish(),
+  "website": zod.string().nullish(),
+  "openingHours": zod.string().nullish(),
+  "currency": zod.string().nullish(),
+  "timezone": zod.string().nullish(),
+  "appointmentDuration": zod.number().nullish().describe('Default appointment duration in minutes'),
+  "overdueVitalsDays": zod.number().nullish().describe('Days without vitals before flagging as overdue'),
+  "upcomingWindowDays": zod.number().nullish().describe('Days ahead to look for upcoming appointments')
+})
+
+
+/**
  * @summary Get dashboard overview statistics
  */
 export const GetDashboardStatsResponse = zod.object({
